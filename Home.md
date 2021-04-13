@@ -49,7 +49,7 @@ returns the motor devices that the Agent is using.
 
 Takes in a value 1 or 2, then will call a 'turnRight' method or a 'turnLeft' method. This works best with the AgentVehicle and AgentLegged classes used within this framework.
 
-## AgentVehicle
+## AgentVehicle(Agent)
 
 ### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objName)
 
@@ -57,39 +57,143 @@ The AgentVehicle class uses rotational wheel motors to be able to move the Agent
 
 ### moveForward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the MAX_SPEED.
+This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the MAX_SPEED. This uses the velocity of the rotational motor.
 
 ### moveBackward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the 'LOW_SPEED'.
+This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the 'LOW_SPEED'. This uses the velocity of the rotational motor.
 
 ### turnSlowLeft()
 
-This will set the movement devices of the Vehicle Agent to turn left slowly.
+This will set the movement devices of the Vehicle Agent to turn left slowly. This uses the velocity of the rotational motor.
 
 ### turnSlowRight()
 
-This will set the movement devices of the Vehicle Agent to turn right slowly.
+This will set the movement devices of the Vehicle Agent to turn right slowly. This uses the velocity of the rotational motor.
 
 ### turnLeft()
 
-This uses the 'turnSpeed' to set the left side of the vehicle to be moving forward, and the right side of the vehicle to be moving backwards.
+This uses the 'turnSpeed' to set the left side of the vehicle to be moving forward, and the right side of the vehicle to be moving backwards. This uses the velocity of the rotational motor.
 
 ### turnRight()
 
-This uses the 'turnSpeed' to set the right side of the vehicle to be moving forward, and the left side of the vehicle to be moving backwards.
+This uses the 'turnSpeed' to set the right side of the vehicle to be moving forward, and the left side of the vehicle to be moving backwards. This uses the velocity of the rotational motor.
 
 ### setWheelSpeed(String wheelName, int velocity)
 
 Takes in a Wheel/Device name and will set the wheel's velocity to be the velocity parameter passed in.
 
-## AgentLegged
+## AgentLegged(Agent)
 
-## VehiclePredator
+### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objName)
 
-## LeggedPredator
+The Agentlegged class uses rotational motors to be able to move the Agent around the environment. The speed of the movement will be determined by the 'turnSpeed' and 'forSpeed' variable. These variable should be between the values 0.0 and 1.0 as they are a percentage of the maximum velocity speed. It will then set the position of the motor to move around the environment.
 
-## VehiclePrey
+### moveForward()
 
-## LeggedPrey
+This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the MAX_SPEED. This uses the position of the rotational motor.
+
+### moveBackward()
+
+This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the 'LOW_SPEED'. This uses the position of the rotational motor.
+
+### turnSlowLeft()
+
+This will set the movement devices of the Vehicle Agent to turn left slowly. This uses the position of the rotational motor.
+
+### turnSlowRight()
+
+This will set the movement devices of the Vehicle Agent to turn right slowly. This uses the position of the rotational motor.
+
+### turnLeft()
+
+This uses the 'turnSpeed' to set the left side of the vehicle to be moving forward, and the right side of the vehicle to be moving backwards. This uses the position of the rotational motor.
+
+### turnRight()
+
+This uses the 'turnSpeed' to set the right side of the vehicle to be moving forward, and the left side of the vehicle to be moving backwards. This uses the position of the rotational motor.
+
+### limbForward90(String limbName)
+
+Takes the limb's name as a parameter and will rotate that limb forwards 90 degrees.
+
+### limbBackwards90(String limbName)
+
+Takes the limb's name as a parameter and will rotate that limb backwards 90 degrees.
+
+### limbForwardRotation(String limbName)
+
+Takes the limb's name as a parameter and will rotate that limb forwards 1 full rotation.
+
+### limbBackwardRotation(String limbName)
+
+Takes the limb's name as a parameter and will rotate that limb backwards 1 full rotation.
+
+### limbRotation(String limbName, flaot rotationAmount)
+
+Takes the individual name of the Agent's limb and the rotational value (radians) as the input then will rotate that limb by the rotational amount.
+
+## VehiclePredator(AgentVehicle)
+
+### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] preyName)
+
+The VehiclePredator class supplies a basic behavioural attitude for a predator, whereby when the Agent sees a prey it will chase it and avoid obstacles within its way.
+
+### predBehaviour()
+
+The basic predator behaviour for the vehicle will call the energy collision method using the list of preys, the move forward method, the check obstacle method, then call the chase method if an object is recognised.
+
+### chase(float angle)
+
+The chase method takes an angle, which can be retrieved from the 'checkRecogniseSource' method, and will then turn the Agent in that direction.
+
+### setFocusAngle(float angle)
+
+Allow the user to set the angle of which an Agent focuses on its recognised object. This decide when an Agent is considered to be focused on the angle.
+
+## LeggedPredator(AgentLegged)
+
+### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] preyName)
+
+The LeggedPredator class supplies a basic behavioural attitude for a predator, whereby when the Agent sees a prey it will chase it and avoid obstacles within its way.
+
+### predBehaviour()
+
+The basic predator behaviour for the vehicle will call the energy collision method using the list of preys, the move forward method, the check obstacle method, then call the chase method if an object is recognised.
+
+### chase(float angle)
+
+The chase method takes an angle, which can be retrieved from the 'checkRecogniseSource' method, and will then turn the Agent in that direction.
+
+### setFocusAngle(float angle)
+
+Allow the user to set the angle of which an Agent focuses on its recognised object. This decide when an Agent is considered to be focused on the angle.
+
+## VehiclePrey(AgentVehicle)
+
+### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] food)
+
+The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a reocgnised object it will run away.
+
+### preyBehaviour()
+
+This class will check for energy collision, check for obstacles, check if it recognises a source, and if it does it will then call the run method.
+
+### run(angle)
+
+The run class takes an angle and will turn away from that object that is recognised.
+
+## LeggedPrey(AgentLegged)
+
+### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] food)
+
+The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a reocgnised object it will run away.
+
+### preyBehaviour()
+
+This class will check for energy collision, check for obstacles, check if it recognises a source, and if it does it will then call the run method.
+
+### run(angle)
+
+The run class takes an angle and will turn away from that object that is recognised.
 
