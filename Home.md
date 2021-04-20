@@ -187,7 +187,7 @@ The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when
 
 This class will check for energy collision, check for obstacles, check if it recognises a source, and if it does it will then call the run method.
 
-### run(angle)
+### run(float angle)
 
 The run class takes an angle and will turn away from that object that is recognised.
 
@@ -201,7 +201,7 @@ The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when
 
 This class will check for energy collision, check for obstacles, check if it recognises a source, and if it does it will then call the run method.
 
-### run(angle)
+### run(float angle)
 
 The run class takes an angle and will turn away from that object that is recognised.
 
