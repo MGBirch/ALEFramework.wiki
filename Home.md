@@ -3,13 +3,13 @@
 ## Agent():
 ## __init__(String[] movementDeviceNames, String objectName)
 
-The Agent is the basic class which allows the robot to perform basic behavioural aspects. It requires 2 parameters the Agent's movement devices names (With the left side first, followed by the right side), and the name of the robot that is utilising the Class.
+The Agent is the basic class which allows the robot to perform basic behavioural aspects. It requires 2 parameters: the Agent's movement device names (With the left side first, followed by the right side), and the name of the robot that is utilising the Class.
 
-### multiMoveMotorPos(String[] devices, flaot dPos):
+### multiMoveMotorPos(String[] devices, float dPos):
 
 With an input of a list of movement devices and a position to set the devices to, all devices in the list will be set to that position.
 
-### setMultiMotorVel(String[] devices, float vel):
+### setMultiMotorVel(String[] devices, float velocity):
 
 With an input of a list of movement devices and a velocity to set the devices speed to, all devices in the list will be set to that velocity.
 
@@ -65,11 +65,11 @@ The AgentVehicle class uses rotational wheel motors to be able to move the Agent
 
 ### moveForward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the MAX_SPEED. This uses the velocity of the rotational motor.
+This will use the movement devices and set their velocity to the 'forSpeed' multiplied by the MAX_SPEED. This uses the velocity of the rotational motor.
 
 ### moveBackward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the 'LOW_SPEED'. This uses the velocity of the rotational motor.
+This will use the movement devices and set their velocity to the 'forSpeed' multiplied by the 'LOW_SPEED'. This uses the velocity of the rotational motor.
 
 ### turnSlowLeft()
 
@@ -95,15 +95,15 @@ Takes in a Wheel/Device name and will set the wheel's velocity to be the velocit
 
 ### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objName)
 
-The Agentlegged class uses rotational motors to be able to move the Agent around the environment. The speed of the movement will be determined by the 'turnSpeed' and 'forSpeed' variable. These variable should be between the values 0.0 and 1.0 as they are a percentage of the maximum velocity speed. It will then set the position of the motor to move around the environment.
+The AgentLegged class uses rotational motors to be able to move the Agent around the environment. The speed of the movement will be determined by the 'turnSpeed' and 'forSpeed' variable. These variable should be between the values 0.0 and 1.0 as they are a percentage of the maximum velocity speed. It will then set the position of the motor to move around the environment.
 
 ### moveForward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the MAX_SPEED. This uses the position of the rotational motor.
+This will use the movement devices and set their velocity to the 'forSpeed' multiplied by the MAX_SPEED. This uses the position of the rotational motor.
 
 ### moveBackward()
 
-This will use the movement devices and set their velocity to the 'forSpeed' mulitplied by the 'LOW_SPEED'. This uses the position of the rotational motor.
+This will use the movement devices and set their velocity to the 'forSpeed' multiplied by the 'LOW_SPEED'. This uses the position of the rotational motor.
 
 ### turnSlowLeft()
 
@@ -137,7 +137,7 @@ Takes the limb's name as a parameter and will rotate that limb forwards 1 full r
 
 Takes the limb's name as a parameter and will rotate that limb backwards 1 full rotation.
 
-### limbRotation(String limbName, flaot rotationAmount)
+### limbRotation(String limbName, float rotationAmount)
 
 Takes the individual name of the Agent's limb and the rotational value (radians) as the input then will rotate that limb by the rotational amount.
 
@@ -157,7 +157,7 @@ The chase method takes an angle, which can be retrieved from the 'checkRecognise
 
 ### setFocusAngle(float angle)
 
-Allow the user to set the angle of which an Agent focuses on its recognised object. This decide when an Agent is considered to be focused on the angle.
+Allow the user to set the angle of which an Agent focuses on its recognised object. This decides when an Agent is considered to be focused on the angle.
 
 ## LeggedPredator(AgentLegged)
 
@@ -175,13 +175,13 @@ The chase method takes an angle, which can be retrieved from the 'checkRecognise
 
 ### setFocusAngle(float angle)
 
-Allow the user to set the angle of which an Agent focuses on its recognised object. This decide when an Agent is considered to be focused on the angle.
+Allow the user to set the angle of which an Agent focuses on its recognised object. This decides when an Agent is considered to be focused on the angle.
 
 ## VehiclePrey(AgentVehicle)
 
 ### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] food)
 
-The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a reocgnised object it will run away.
+The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a recognised object it will run away.
 
 ### preyBehaviour()
 
@@ -195,7 +195,7 @@ The run class takes an angle and will turn away from that object that is recogni
 
 ### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objectName, String[] food)
 
-The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a reocgnised object it will run away.
+The VehiclePrey class uses a basic behavioural attitude for a prey, whereby when the Agent sees a recognised object it will run away.
 
 ### preyBehaviour()
 
