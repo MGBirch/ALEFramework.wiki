@@ -49,6 +49,14 @@ returns the motor devices that the Agent is using.
 
 Takes in a value 1 or 2, then will call a 'turnRight' method or a 'turnLeft' method. This works best with the AgentVehicle and AgentLegged classes used within this framework.
 
+### setMaxEnergy(float energy)
+
+Takes in an energy value and sets the max amount of energy an Agent can have.
+
+### setConsumptionEnergy(float energy)
+
+takes in an energy value and sets the energy it gains for consuming a prey.
+
 ## AgentVehicle(Agent)
 
 ### __init__(String[] movementDeviceNames, float turnSpeed, float forSpeed, String objName)
